@@ -106,25 +106,13 @@ fi
 echo "Updating package list with custom feed..."
 opkg update
 
-echo "Downloading HydraRoute packages..."
-CACHE=/opt/tmp/hydraroute-install
-rm -rf "$CACHE"
-mkdir -p "$CACHE/copy"
-trap 'rm -rf "$CACHE"' EXIT
-(cd "$CACHE/copy" && opkg --cache "$CACHE" download hrneo hrweb hrdns) || {
-  echo "Пакеты не скачаны: репозиторий недоступен или установлена более новая версия."
-  echo "Ничего не изменено."
-  exit 1
-}
-rm -rf "$CACHE/copy"
-
 trap '' HUP
 smartdns_cleanup
 
 echo "Installing HydraRoute package..."
 LOG=/tmp/hydraroute-install.log
 echo "Если соединение оборвётся, установка продолжится, журнал – $LOG"
-opkg --cache "$CACHE" install hrneo hrweb hrdns > "$LOG" 2>&1
+opkg install hrneo hrweb hrdns > "$LOG" 2>&1
 RC=$?
 cat "$LOG"
 [ $RC -eq 0 ] || { echo "Installation failed."; exit 1; }
