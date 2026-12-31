@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const crypto = require('crypto');
 const { execSync } = require('child_process');
 const os = require('os');
 
@@ -22,8 +23,7 @@ a:hover { text-decoration: underline; }
 `;
 
 function compareVersions(v1, v2) {
-  const normalize = v => v.replace(/[^0-9]/g, '').padStart(8, '0');
-  return parseInt(normalize(v1)) - parseInt(normalize(v2));
+  return v1.localeCompare(v2, 'en', { numeric: true });
 }
 
 function formatSize(bytes) {
@@ -84,6 +84,7 @@ function generatePackagesFiles(dir, relPath) {
       arch: control.Architecture,
       filename: file,
       size: fs.statSync(ipkPath).size,
+      sha256: crypto.createHash('sha256').update(fs.readFileSync(ipkPath)).digest('hex'),
       control
     });
   }
@@ -105,11 +106,13 @@ function generatePackagesFiles(dir, relPath) {
       `Package: ${control.Package}`,
       `Version: ${control.Version}`,
       `Depends: ${control.Depends || ''}`,
+      ...(control.Conflicts ? [`Conflicts: ${control.Conflicts}`] : []),
       `Section: ${control.Section || 'net'}`,
       `Architecture: ${control.Architecture}`,
       `Installed-Size: ${control['Installed-Size'] || '0'}`,
       `Filename: ${entry.filename}`,
       `Size: ${entry.size}`,
+      `SHA256sum: ${entry.sha256}`,
       `Maintainer: ${control.Maintainer || 'unknown'}`,
       `Description: ${control.Description || ''}`,
       ''
