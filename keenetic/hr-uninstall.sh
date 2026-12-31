@@ -1,5 +1,6 @@
 #!/bin/sh
 
+trap '' HUP
 cd /tmp
 
 LOG="/opt/var/log/HydraRoute.log"
@@ -53,7 +54,7 @@ services_uninstall() {
 		[ -f "$init" ] && "$init" stop
 	done
 	for signal in TERM KILL; do
-		for proc in hrweb hrneo hrdns-ui hrdns hrweb-dns smartdns-webui xray; do
+		for proc in hrweb hrneo tunvless hrdns-ui hrdns hrweb-dns smartdns-webui xray; do
 			killall -$signal "$proc" 2>/dev/null
 		done
 		for obfuscator in /opt/bin/wg-obfuscator*; do
@@ -81,6 +82,12 @@ ndm_uninstall() {
 		esac
 		ndmc -c "no interface $iface"
 	done
+	ndmc -c 'show authentication token' 2>/dev/null | tr -d '\r' | awk '
+		/(^|[^a-z-])id: [0-9]+$/ { id = $NF }
+		/user-data: HydraRoute$/ { print id }
+	' | while read -r token; do
+		ndmc -c "authentication token delete $token"
+	done
 	for host in hr.net hrweb-verify.net hrweb-verify.internal; do
 		ndmc -c "no ip host $host"
 	done
@@ -107,10 +114,11 @@ files_uninstall() {
 		/opt/bin/smartdns-webui /opt/bin/wg-obfuscator* \
 		/opt/sbin/hrdns /opt/sbin/.hrdns.new /opt/sbin/hrweb-dns* /opt/sbin/xray \
 		/opt/var/log/AdGuardHome.log /opt/var/log/LOGhrneo.log* \
-		/var/run/hrweb.pid /var/run/hrneo.pid /var/run/hrneo.sock \
+		/opt/lib/hrweb /opt/lib/modules/aroute /opt/var/lib/hrneo \
+		/var/run/hrweb.pid /var/run/hrweb-hosts.sock /var/run/firc-*.bw /var/run/hrneo.pid /var/run/hrneo.sock \
 		/var/run/hrdns.pid /run/hrdns.pid /var/run/hrdns-ui.sock \
 		/var/run/hrweb-dns.pid /var/run/hrweb-dns.sock /var/run/smartdns-webui* \
-		/tmp/hrdns* /tmp/hrweb-dns* /tmp/hrweb-update.log /tmp/hrweb-monitor-down.json /tmp/smartdns* \
+		/tmp/hrdns* /tmp/hrweb-dns* /tmp/hrweb-update.log /tmp/hrweb-wgetrc /tmp/hydraroute-install.log /tmp/hrweb-monitor-down.json /tmp/smartdns* \
 		/var/log/smartdns /var/cache/smartdns /var/lib/smartdns \
 		/opt/etc/HydraRoute /opt/etc/AdGuardHome /opt/etc/xray /opt/etc/Phobos /opt/etc/smartdns-webui \
 		/opt/var/lib/hrdns /opt/var/lib/smartdns-webui
