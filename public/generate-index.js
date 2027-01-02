@@ -105,7 +105,7 @@ function generatePackagesFiles(dir, relPath) {
     const block = [
       `Package: ${control.Package}`,
       `Version: ${control.Version}`,
-      `Depends: ${control.Depends || ''}`,
+      ...(control.Depends ? [`Depends: ${control.Depends}`] : []),
       ...(control.Conflicts ? [`Conflicts: ${control.Conflicts}`] : []),
       `Section: ${control.Section || 'net'}`,
       `Architecture: ${control.Architecture}`,
