@@ -1,0 +1,107 @@
+Package: 3x-ui
+Version: 2.8.10-2
+Depends: xray-core
+Section: net
+Architecture: aarch64-3.10
+Installed-Size: 0
+Filename: 3x-ui_2.8.10-2_aarch64-3.10.ipk
+Size: 19099902
+SHA256sum: 168c2c1ff5951edcb07b4348c19a808e7b4e28ab7e697c9baed5cb1306d704cd
+Maintainer: MHSanaei
+Description: Xray panel supporting multi-protocol multi-user expire day & traffic & IP limit (Vmess, Vless, Trojan, ShadowSocks, Wireguard, Tunnel, Mixed, HTTP)
+
+Package: adguardhome-go-ipset
+Version: 0.107.70
+Depends: libc, libssp, librt, libpthread, ca-bundle
+Section: net
+Architecture: aarch64-3.10
+Installed-Size: 0
+Filename: adguardhome-go-ipset_0.107.70_aarch64-3.10.ipk
+Size: 10634533
+SHA256sum: 43980fb03af93c3ffe902e46a052f8a9c39679c9cb71bfc26158842fb346be75
+Maintainer: Ground_Zerro, AdguardTeam
+Description: AdGuard Home fork with ipset settings in frontend.
+
+Package: argus
+Version: 2.0.0
+Section: net
+Architecture: aarch64-3.10
+Installed-Size: 7209815
+Filename: argus_2.0.0_aarch64-3.10.ipk
+Size: 2831877
+SHA256sum: 902bed5abb1c7a7a936babd5e8cb76b6298903e58ff80283714384d99e4ef1ea
+Maintainer: unknown
+Description: MCP server for Keenetic/Netcraze routers: gives AI assistants a root shell, file transfer and a KeeneticOS knowledge base
+
+Package: hrdns
+Version: 3.1.0-1
+Depends: gzip
+Conflicts: hrweb (<< 2.0.0)
+Section: net
+Architecture: aarch64-3.10
+Installed-Size: 5010880
+Filename: hrdns_3.1.0-1_aarch64-3.10.ipk
+Size: 2661709
+SHA256sum: 63272d63e0bd10f825c22cbf33ff75b477664c1888aa6994912e030b74f41762
+Maintainer: Ground_Zerro
+Description: DNS resolver of the HydraRoute DNS service with built-in query statistics
+
+Package: hrneo
+Version: 4.1.0-1
+Depends: ipset, iptables, ip-full
+Section: net
+Architecture: aarch64-3.10
+Installed-Size: 466582
+Filename: hrneo_4.1.0-1_aarch64-3.10.ipk
+Size: 193914
+SHA256sum: 534c7439b66bfc00c620df59939d23eeba77a3ed927679db0eec23d2f398f245
+Maintainer: Ground_Zerro
+Description: DNS-based policy routing daemon for Keenetic
+
+Package: hrweb
+Version: 2.2.0-1
+Depends: libc
+Section: net
+Architecture: aarch64-3.10
+Installed-Size: 4740050
+Filename: hrweb_2.2.0-1_aarch64-3.10.ipk
+Size: 4591481
+SHA256sum: e3f7595c34c6a30bb20511731c5bfd163faa990dc2e6ebe7bace9332f79341ea
+Maintainer: Ground_Zerro
+Description: WebUI for HydraRoute Neo
+
+Package: hydraroute
+Version: 1.1.0-final
+Depends: ipset, iptables, adguardhome-go
+Section: net
+Architecture: aarch64-3.10
+Installed-Size: 0
+Filename: hydraroute_1.1.0-final_aarch64-3.10.ipk
+Size: 2894847
+SHA256sum: 8f306e61a655c37e18608c3ad207ff1870aa3b66bddf0934929d7f815f5b8c8d
+Maintainer: Ground_Zerro
+Description: HydraRoute Classic - domain routing for Keenetic based on ipset and AGH integration + WebUI control panel
+
+Package: xray-core
+Version: 26.7.28-1
+Depends: ca-bundle
+Section: net
+Architecture: aarch64-3.10
+Installed-Size: 35399680
+Filename: xray-core_26.7.28-1_aarch64-3.10.ipk
+Size: 12601630
+SHA256sum: 3433d321a0ee685049b1884131b1197bf64b8d7d10829c893b357974b63ec3f6
+Maintainer: Entware team, https://entware.net
+Description: Project X originates from XTLS protocol, providing a set of network tools.
+
+Package: xray
+Version: 26.7.28-1
+Depends: ca-bundle, xray-core
+Section: net
+Architecture: aarch64-3.10
+Installed-Size: 20480
+Filename: xray_26.7.28-1_aarch64-3.10.ipk
+Size: 2838
+SHA256sum: 604e12a5f63e88401b90839f00f58747e0f6b091c6f772efd10dd91d4dfc7ad0
+Maintainer: Entware team, https://entware.net
+Description: Project X originates from XTLS protocol, providing a set of network tools.

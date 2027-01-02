@@ -1,0 +1,107 @@
+Package: 3x-ui
+Version: 2.8.10-2
+Depends: xray-core
+Section: net
+Architecture: mipsel-3.4
+Installed-Size: 0
+Filename: 3x-ui_2.8.10-2_mipsel-3.4.ipk
+Size: 18718331
+SHA256sum: 3bdffbeb63e89dfd5b1cf83b67d3de6467518d448325817d0b9d0efa35e0a648
+Maintainer: MHSanaei
+Description: Xray panel supporting multi-protocol multi-user expire day & traffic & IP limit (Vmess, Vless, Trojan, ShadowSocks, Wireguard, Tunnel, Mixed, HTTP)
+
+Package: adguardhome-go-ipset
+Version: 0.107.70
+Depends: libc, libssp, librt, libpthread, ca-bundle
+Section: net
+Architecture: mipsel-3.4
+Installed-Size: 0
+Filename: adguardhome-go-ipset_0.107.70_mipsel-3.4.ipk
+Size: 10788992
+SHA256sum: 22c8a03e1c35405545aafd7874b1f94533d536a82912318e421e3b0f0cdb4044
+Maintainer: Ground_Zerro, AdguardTeam
+Description: AdGuard Home fork with ipset settings in frontend.
+
+Package: argus
+Version: 2.0.0
+Section: net
+Architecture: mipsel-3.4
+Installed-Size: 8389494
+Filename: argus_2.0.0_mipsel-3.4.ipk
+Size: 2877601
+SHA256sum: 7101ca67a73eba8e3701e4de751adfa9c843afc5e86edad3d18453b79e5c6d20
+Maintainer: unknown
+Description: MCP server for Keenetic/Netcraze routers: gives AI assistants a root shell, file transfer and a KeeneticOS knowledge base
+
+Package: hrdns
+Version: 3.1.0-1
+Depends: gzip
+Conflicts: hrweb (<< 2.0.0)
+Section: net
+Architecture: mipsel-3.4
+Installed-Size: 4878156
+Filename: hrdns_3.1.0-1_mipsel-3.4.ipk
+Size: 2517427
+SHA256sum: b14ec13be8f8628f31b4631b710e08ab809a6b33a65d1733edac0d645766199f
+Maintainer: Ground_Zerro
+Description: DNS resolver of the HydraRoute DNS service with built-in query statistics
+
+Package: hrneo
+Version: 4.1.0-1
+Depends: ipset, iptables, ip-full
+Section: net
+Architecture: mipsel-3.4
+Installed-Size: 780242
+Filename: hrneo_4.1.0-1_mipsel-3.4.ipk
+Size: 352395
+SHA256sum: 8cabc4d3f6218a66c47efdee8b559d7b623803d8708d2e1f40873c35e0fd033b
+Maintainer: Ground_Zerro
+Description: DNS-based policy routing daemon for Keenetic
+
+Package: hrweb
+Version: 2.2.0-1
+Depends: libc
+Section: net
+Architecture: mipsel-3.4
+Installed-Size: 14176865
+Filename: hrweb_2.2.0-1_mipsel-3.4.ipk
+Size: 4801702
+SHA256sum: 446109851d9b2a2bcc99e205bbfbafa2db17a96b7dd54642a99a94b36608d22c
+Maintainer: Ground_Zerro
+Description: WebUI for HydraRoute Neo
+
+Package: hydraroute
+Version: 1.1.0-final
+Depends: ipset, iptables, adguardhome-go
+Section: net
+Architecture: mipsel-3.4
+Installed-Size: 0
+Filename: hydraroute_1.1.0-final_mipsel-3.4.ipk
+Size: 2936940
+SHA256sum: 18166f5df8a2aae229318246fbdfde3987a74edd8f1da0d483d30c36a1f0a32c
+Maintainer: Ground_Zerro
+Description: HydraRoute Classic - domain routing for Keenetic based on ipset and AGH integration + WebUI control panel
+
+Package: xray-core
+Version: 26.7.28-1
+Depends: ca-bundle
+Section: net
+Architecture: mipsel-3.4
+Installed-Size: 35594240
+Filename: xray-core_26.7.28-1_mipsel-3.4.ipk
+Size: 10885388
+SHA256sum: 6cf84c1feea972bb001278a187f16c3e1a2c818155fb335612a595922be48016
+Maintainer: Entware team, https://entware.net
+Description: Project X originates from XTLS protocol, providing a set of network tools.
+
+Package: xray
+Version: 26.7.28-1
+Depends: ca-bundle, xray-core
+Section: net
+Architecture: mipsel-3.4
+Installed-Size: 20480
+Filename: xray_26.7.28-1_mipsel-3.4.ipk
+Size: 2836
+SHA256sum: 041fb2ccc2d0dbc77382e949880ffd2d8bf39aa34a17615a1193be5e459dc585
+Maintainer: Entware team, https://entware.net
+Description: Project X originates from XTLS protocol, providing a set of network tools.
